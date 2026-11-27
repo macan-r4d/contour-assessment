@@ -1,0 +1,29 @@
+<!--
+  Sign-up confirmation email.
+
+  The important part is where the link points. Supabase's default template uses
+  `{{ .ConfirmationURL }}`, which goes to GoTrue's own `/auth/v1/verify`
+  endpoint and then redirects back to the site with a `code` — a flow this app
+  has no route for. Pointing at `/auth/confirm` with `{{ .TokenHash }}` instead
+  hands the verification to `src/app/auth/confirm/route.ts`, which exchanges the
+  token server-side and sets the session cookie on the response.
+
+  That matters beyond plumbing: the token is verified on the server and never
+  touches the browser's history or a client-side fragment.
+-->
+<h2>Confirm your email address</h2>
+
+<p>Hi{{ if .Data.first_name }} {{ .Data.first_name }}{{ end }},</p>
+
+<p>
+  Confirm your email address to finish setting up your Contour Learning
+  account and start booking consultations.
+</p>
+
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/dashboard">
+    Confirm my email address
+  </a>
+</p>
+
+<p>If you didn't create an account, you can safely ignore this email.</p>
